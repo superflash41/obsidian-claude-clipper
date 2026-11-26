@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "0.1.0",
+  "name": "Claude",
+  "behavior": "create",
+  "noteNameFormat": "{{title|replace:\" - Claude\":\"\"|safe_name}}",
+  "path": "AI Chats/Claude",
+  "noteContentFormat": "# {{title|replace:\" - Claude\":\"\"}}\n\n> [!info] Claude conversation\n> Source: [{{url}}]({{url}})\n> Clipped: {{date|date:\"YYYY-MM-DD HH:mm\"}}\n\n{% for turn in selectorHtml:[data-testid=user-message],[data-testid=assistant-message] %}\n{% set tag = turn|split:\">\"|first %}\n{% if tag contains 'data-testid=\"user-message\"' %}\n---\n\n## You\n\n{{turn|remove_html:(\"button\",\"[data-testid=user-message-actions]\")|markdown}}\n\n{% else %}\n## Claude\n\n{{turn|remove_html:(\"h3.sr-only\",\"[data-find-omitted]\",\"[data-cds=TurnStatus]\",\"[data-cds=MessageActions]\",\"button\")|markdown}}\n\n{% endif %}\n{% endfor %}\n",
+  "properties": [
+    {
+      "name": "title",
+      "value": "{{title|replace:\" - Claude\":\"\"}}",
+      "type": "text"
+    },
+    {
+      "name": "source",
+      "value": "{{url}}",
+      "type": "text"
+    },
+    {
+      "name": "platform",
+      "value": "Claude",
+      "type": "text"
+    },
+    {
+      "name": "created",
+      "value": "{{date|date:\"YYYY-MM-DDTHH:mm\"}}",
+      "type": "datetime"
+    },
+    {
+      "name": "tags",
+      "value": "clippings, ai-chat, claude",
+      "type": "multitext"
+    }
+  ],
+  "triggers": ["https://claude.ai/chat/", "https://claude.ai/share/"]
+}
